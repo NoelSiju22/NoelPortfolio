@@ -1053,6 +1053,13 @@ a {
     line-height: 1.6;
 }
 
+.experience-project-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: #657184;
+    line-height: 1.8;
+}
+
 
 /* Responsive */
 
@@ -1261,6 +1268,373 @@ a {
     .contact-wrapper {
         grid-template-columns: 1fr;
         gap: 60px;
+    }
+}
+
+/* ========================================
+   PRIVATE PORTFOLIO CHAT
+   ======================================== */
+
+.chat-open-button {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.portfolio-chat-dialog {
+    width: min(460px, calc(100vw - 28px));
+    max-width: none;
+    max-height: min(680px, calc(100dvh - 28px));
+    padding: 0;
+    overflow: hidden;
+    color: #172033;
+    background: #f8faff;
+    border: 1px solid #dce3ee;
+    border-radius: 18px;
+    box-shadow: 0 28px 90px rgba(9, 14, 28, 0.38);
+}
+
+    .portfolio-chat-dialog::backdrop {
+        background: rgba(9, 14, 28, 0.62);
+        backdrop-filter: blur(4px);
+    }
+
+.portfolio-chat-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: min(680px, calc(100dvh - 28px));
+}
+
+.portfolio-chat-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 24px;
+    color: #fff;
+    background: #101626;
+}
+
+    .portfolio-chat-header p {
+        margin: 0 0 6px;
+        color: #a999ff;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+    }
+
+    .portfolio-chat-header h2 {
+        margin: 0;
+        color: #fff;
+        font-size: 1.15rem;
+    }
+
+.chat-close-button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.chat-name-step,
+.chat-message-step {
+    padding: 22px 24px 10px;
+}
+
+    .chat-name-step > p,
+    .chat-private-note {
+        margin: 0 0 16px;
+        color: #657184;
+        font-size: 0.9rem;
+    }
+
+    .chat-name-step form {
+        display: grid;
+        gap: 10px;
+    }
+
+    .chat-name-step label {
+        color: #303b4d;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .chat-name-step input,
+    .chat-send-form textarea,
+    .owner-login-card input,
+    .owner-reply-form textarea {
+        width: 100%;
+        padding: 11px 12px;
+        color: #172033;
+        background: #fff;
+        border: 1px solid #cfd7e4;
+        border-radius: 9px;
+        font: inherit;
+        resize: vertical;
+    }
+
+.chat-action-button {
+    justify-self: start;
+    padding: 10px 18px;
+    color: #fff;
+    background: #6c4cf1;
+    border: 0;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+    .chat-action-button:hover {
+        background: #5738d5;
+    }
+
+    .chat-action-button:focus-visible,
+    .chat-close-button:focus-visible,
+    .owner-logout-button:focus-visible,
+    .owner-conversation-link:focus-visible {
+        outline: 3px solid #1cbeb1;
+        outline-offset: 3px;
+    }
+
+.chat-message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 180px;
+    max-height: 340px;
+    padding: 14px;
+    overflow-y: auto;
+    background: #eef2f8;
+    border: 1px solid #e0e6ef;
+    border-radius: 12px;
+}
+
+.chat-message {
+    max-width: 86%;
+    padding: 10px 12px 8px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+    .chat-message p,
+    .owner-message p {
+        margin: 0 0 6px;
+        white-space: pre-wrap;
+    }
+
+    .chat-message time,
+    .owner-message time {
+        display: block;
+        color: #707b8b;
+        font-size: 0.68rem;
+    }
+
+    .chat-message.from-visitor {
+        align-self: flex-end;
+        color: #fff;
+        background: #6c4cf1;
+    }
+
+        .chat-message.from-visitor time {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+    .chat-message.from-owner {
+        align-self: flex-start;
+        background: #fff;
+        border: 1px solid #dce3ee;
+    }
+
+.chat-send-form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: end;
+    margin-top: 12px;
+}
+
+.chat-status {
+    min-height: 24px;
+    margin: 0;
+    padding: 0 24px 15px;
+    color: #586478;
+    font-size: 0.8rem;
+}
+
+/* Owner inbox */
+
+.owner-page {
+    min-height: 72vh;
+    padding-top: 130px;
+    padding-bottom: 80px;
+}
+
+.owner-login-card {
+    width: min(460px, 100%);
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid #dce3ee;
+    border-radius: 16px;
+}
+
+    .owner-login-card h1,
+    .owner-inbox-heading h1 {
+        margin-bottom: 22px;
+        color: #172033;
+        font-size: clamp(1.7rem, 4vw, 2.3rem);
+    }
+
+    .owner-login-card form {
+        display: grid;
+        gap: 10px;
+    }
+
+    .owner-login-card label {
+        margin-top: 8px;
+        color: #303b4d;
+        font-weight: 600;
+    }
+
+    .owner-login-card .chat-action-button {
+        margin-top: 10px;
+    }
+
+.owner-error {
+    padding: 10px 12px;
+    color: #8d1e27;
+    background: #fff0f0;
+    border-radius: 8px;
+}
+
+.owner-inbox-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.owner-logout-button {
+    padding: 9px 14px;
+    color: #333d4d;
+    background: #fff;
+    border: 1px solid #cfd7e4;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.owner-inbox-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.6fr);
+    min-height: 500px;
+    background: #fff;
+    border: 1px solid #dce3ee;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.owner-conversation-list {
+    border-right: 1px solid #dce3ee;
+}
+
+.owner-conversation-link {
+    display: grid;
+    gap: 5px;
+    padding: 15px;
+    color: #172033;
+    border-bottom: 1px solid #e8edf4;
+}
+
+    .owner-conversation-link:hover,
+    .owner-conversation-link.selected {
+        background: #f1efff;
+    }
+
+    .owner-conversation-link time {
+        color: #6b7688;
+        font-size: 0.75rem;
+    }
+
+.owner-thread {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+}
+
+    .owner-thread h2 {
+        margin-bottom: 16px;
+        color: #172033;
+        font-size: 1.2rem;
+    }
+
+.owner-message-list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 480px;
+    padding: 12px;
+    overflow-y: auto;
+    background: #f2f5fa;
+    border-radius: 10px;
+}
+
+.owner-message {
+    max-width: 85%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+    .owner-message.from-visitor {
+        align-self: flex-start;
+        background: #fff;
+    }
+
+    .owner-message.from-owner {
+        align-self: flex-end;
+        color: #fff;
+        background: #6c4cf1;
+    }
+
+        .owner-message.from-owner time {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+.owner-reply-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.owner-empty-state {
+    padding: 20px;
+    color: #657184;
+}
+
+@media (max-width: 700px) {
+    .owner-inbox-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .owner-conversation-list {
+        max-height: 220px;
+        overflow-y: auto;
+        border-right: 0;
+        border-bottom: 1px solid #dce3ee;
+    }
+
+    .owner-thread {
+        min-height: 380px;
+        padding: 14px;
     }
 }
 
